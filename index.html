@@ -1,33 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wild Goat Geology</title>
-  <meta name="description" content="Wild Goat Geology: geology and landslide consulting in northeast Washington. New website coming soon.">
-  <style>
-    :root { --ink:#2b2a26; --muted:#6b675d; --bg:#f6f3ec; --accent:#7a5c3a; }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--ink); background: var(--bg);
-      display: flex; align-items: center; justify-content: center;
-      padding: 2rem; text-align: center;
-    }
-    main { max-width: 36rem; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 .5rem; letter-spacing: .02em; }
-    .rule { width: 4rem; height: 3px; background: var(--accent); margin: 1.2rem auto; border: 0; }
-    p { font-size: 1.15rem; line-height: 1.6; margin: .4rem 0; }
-    .muted { color: var(--muted); font-size: 1rem; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Wild Goat Geology</h1>
-    <hr class="rule">
-    <p>Geology and landslide consulting in northeast Washington.</p>
-    <p class="muted">Our new website is on its way. Please check back soon.</p>
-  </main>
-</body>
-</html>
+---
+layout: default
+---
+<section class="home">
+  <h1>Landslide research and field notes</h1>
+  <p class="lede">Notes, maps and findings on landslides in Washington State, especially the northeast corner, by {{ site.author }}, licensed geologist.</p>
+  <p>This site carries on the <em>Sliding Thought Blog</em>, which ran from 2009 to 2019. Every post from that blog is here under <a href="{{ '/notes/' | relative_url }}">Notes</a>, along with new work as it comes.</p>
+
+  <h2>Latest notes</h2>
+  <ul class="archive">
+    {% for post in site.posts limit: 6 %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="cat">{{ post.categories | join: ' · ' }}</span></span></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/notes/' | relative_url }}">All notes &rarr;</a></p>
+</section>

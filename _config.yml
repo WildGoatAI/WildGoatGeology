@@ -1,0 +1,12 @@
+title: Wild Goat Geology
+description: Landslide research and field notes from Washington State.
+author: Isabelle Hoygaard Reeser
+url: https://www.wildgoatgeology.com
+business_name: Wild Goat Forestry
+business_url: https://www.wildgoatforestry.com/
+copyright_start: 2009
+permalink: /notes/:year/:month/:day/:title/
+timezone: America/Los_Angeles
+markdown: kramdown
+exclude:
+  - README.md

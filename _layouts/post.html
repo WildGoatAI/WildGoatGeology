@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="note">
+  <header class="note-head">
+    <p class="kicker">{{ page.categories | join: ' · ' }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.original_url %} · First published on Sliding Thought Blog{% endif %}</p>
+  </header>
+  <div class="note-body">
+    {{ content }}
+  </div>
+  <nav class="note-nav" aria-label="More notes">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+  </nav>
+</article>

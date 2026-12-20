@@ -1,0 +1,29 @@
+---
+layout: default
+title: Notes
+description: Every note, newest first, including the full Sliding Thought Blog archive (2009 to 2019).
+---
+<h1>Notes</h1>
+<p class="lede">Field notes and short write-ups, newest first. Posts from 2009 to 2019 first appeared on the Sliding Thought Blog.</p>
+<p class="filters">
+  {% for cat in site.categories %}<a href="#{{ cat[0] | slugify }}">{{ cat[0] }} ({{ cat[1].size }})</a>{% endfor %}
+</p>
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2 id="y{{ year.name }}">{{ year.name }}</h2>
+<ul class="archive">
+  {% for post in year.items %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="cat">{{ post.categories | join: ' · ' }}</span></span></li>
+  {% endfor %}
+</ul>
+{% endfor %}
+
+{% for cat in site.categories %}
+<h2 id="{{ cat[0] | slugify }}">{{ cat[0] }}</h2>
+<ul class="archive">
+  {% for post in cat[1] %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
+  {% endfor %}
+</ul>
+{% endfor %}
