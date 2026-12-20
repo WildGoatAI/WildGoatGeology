@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; {{ site.copyright_start }}&ndash;{{ site.time | date: '%Y' }} {{ site.author }}. All rights reserved. No text, map, photo or figure on this site may be copied, republished or reused without written permission. <a href="{{ '/terms/' | relative_url }}">Terms of use</a></p>
+    <p>&copy; {{ site.copyright_start }}&ndash;{{ site.time | date: '%Y' }} {{ site.author }}{% if site.author_former %} (formerly {{ site.author_former }}){% endif %}. All rights reserved. No text, map, photo or figure on this site may be copied, republished or reused without written permission. <a href="{{ '/terms/' | relative_url }}">Terms of use</a></p>
     <p>For consulting services, visit <a href="{{ site.business_url }}">{{ site.business_name }}</a>.</p>
   </div>
 </footer>

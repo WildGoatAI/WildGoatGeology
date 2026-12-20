@@ -3,7 +3,7 @@ layout: page
 title: Terms of use
 description: Copyright and terms of use for this site.
 ---
-All text, maps, photographs, figures and other content on this site are &copy; {{ site.author }}, unless marked otherwise. All rights reserved.
+All text, maps, photographs, figures and other content on this site are &copy; {{ site.author }} (formerly {{ site.author_former }}), unless marked otherwise. All rights reserved.
 
 1. **Viewing:** you are welcome to read and view this site for your own personal, non-commercial use.
 2. **No reuse without permission:** you may not copy, republish, redistribute, sell, adapt or build on any content from this site, in print, online or in any dataset, without written permission from the author.
