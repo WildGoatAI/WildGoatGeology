@@ -1,0 +1,10 @@
+---
+layout: default
+title: Learn about landslides
+description: Landslide topics in Washington State, from landslide types to lidar mapping.
+---
+<h1>Learn about landslides</h1>
+<p class="lede">Landslide topics in Washington State, with a focus on forestry engineering geology.</p>
+<div class="cards">
+  {% for t in site.data.topics %}{% include topic-card.html t=t %}{% endfor %}
+</div>

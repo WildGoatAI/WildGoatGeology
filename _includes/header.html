@@ -2,6 +2,7 @@
   <div class="wrap">
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/topics/' | relative_url }}"{% if page.url contains '/topics/' %} aria-current="page"{% endif %}>Learn</a>
       <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes/' %} aria-current="page"{% endif %}>Notes</a>
       <a href="{{ '/research/' | relative_url }}"{% if page.url == '/research/' %} aria-current="page"{% endif %}>Research</a>
       <a href="{{ '/maps/' | relative_url }}"{% if page.url == '/maps/' %} aria-current="page"{% endif %}>Maps</a>

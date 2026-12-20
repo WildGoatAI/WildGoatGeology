@@ -1,17 +1,69 @@
 ---
 layout: default
+description: A home for landslide knowledge in Washington State, centered on forestry engineering geology.
 ---
-<section class="home">
-  <h1>Landslide research and field notes</h1>
-  <p class="lede">Notes, maps and findings on landslides in Washington State, especially the northeast corner, by {{ site.author }}, licensed geologist.</p>
-  <p>This site carries on the <em>Sliding Thought Blog</em>, which ran from 2009 to 2019. New posts go in <a href="{{ '/notes/' | relative_url }}">{{ site.blog_title }}</a>, and every post from the old blog is kept in the <a href="{{ '/sliding-thought/' | relative_url }}">{{ site.legacy_title }}</a> archive.</p>
+<section class="hero">
+  <h1>Landslides in Washington State</h1>
+  <p class="lede">A home for landslide knowledge in Washington State, centered on forestry engineering geology: research, past data, trainings and field notes, for anyone who wants to learn, dig into the data or just be curious.</p>
+</section>
 
-{% assign fresh = site.posts | where_exp: "p", "p.blog != 'sliding-thought'" %}{% if fresh.size == 0 %}{% assign fresh = site.posts | where: "blog", "sliding-thought" %}{% assign showing_legacy = true %}{% endif %}
-  <h2>{% if showing_legacy %}From the {{ site.legacy_title }} archive{% else %}Latest from {{ site.blog_title }}{% endif %}</h2>
+<section class="band feature">
+  <p class="kicker">Featured</p>
+  <a class="feature-img" href="{{ '/sliding-thought/2018/12/22/eastern-washington-landslide-event-spring-2017-part-1/' | relative_url }}"><img src="https://slidingthought.wordpress.com/wp-content/uploads/2018/12/Slide1.jpg?w=900" alt="Title slide of the spring 2017 eastern Washington landslide presentation"></a>
+  <h2>The spring 2017 landslides in eastern Washington</h2>
+  <p>Higher than average snow, followed by prolonged rain, set off landslides across northeast Washington, especially in recently burned areas and along forest roads.</p>
+  <p class="more-link"><a href="{{ '/sliding-thought/2018/12/22/eastern-washington-landslide-event-spring-2017-part-1/' | relative_url }}">Read the story</a></p>
+</section>
+
+<section class="band">
+  <h2>Learn about landslides</h2>
+  <p>Short guides by topic, each with the field notes and trainings behind it.</p>
+  <div class="cards">
+    {% for t in site.data.topics limit: 4 %}{% include topic-card.html t=t %}{% endfor %}
+  </div>
+  <p class="more-link"><a href="{{ '/topics/' | relative_url }}">All topics</a></p>
+</section>
+
+<section class="band split">
+  <div>
+    <h2>Research and data</h2>
+    <p>Ongoing work on the northeast Washington landslide inventory, and on how storms and snowmelt set off landslides east of the Cascades.</p>
+    <p class="more-link"><a href="{{ '/research/' | relative_url }}">More research</a></p>
+  </div>
+  <div>
+    <h2>Landslide map</h2>
+    <p>An interactive map of landslides and field sites is on its way.</p>
+    <p class="more-link"><a href="{{ '/maps/' | relative_url }}">More about the map</a></p>
+  </div>
+</section>
+
+{% assign fresh = site.posts | where_exp: "p", "p.blog != 'sliding-thought'" %}
+<section class="band">
+  <h2>{{ site.blog_title }}</h2>
+  {% if fresh.size > 0 %}
   <ul class="archive">
-    {% for post in fresh limit: 6 %}
-    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="cat">{{ post.categories | join: ' · ' }}</span></span></li>
+    {% for post in fresh limit: 3 %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
     {% endfor %}
   </ul>
-  <p><a href="{{ '/notes/' | relative_url }}">{{ site.blog_title }} &rarr;</a> &nbsp; <a href="{{ '/sliding-thought/' | relative_url }}">{{ site.legacy_title }} archive &rarr;</a></p>
+  {% else %}
+  <p>New posts on landslides, field visits and findings. The first ones are on their way.</p>
+  {% endif %}
+  <p class="more-link"><a href="{{ '/notes/' | relative_url }}">Go to the blog</a></p>
+</section>
+
+<section class="band">
+  <h2>From the {{ site.legacy_title }} archive</h2>
+  <p>Washington's Landslide Blog, 2009 to 2019.</p>
+  <div class="cards">
+    {% assign picks = "2009-10-14-sanford-pasture-landslide-nile-landslide,2009-04-29-lidar,2009-05-22-how-shallow" | split: "," %}
+    {% for slug in picks %}{% assign post = site.posts | where_exp: "p", "p.path contains slug" | first %}{% if post %}
+    {% assign img = post.content | split: 'src="' | slice: 1 | first | split: '"' | first %}
+    <a class="card" href="{{ post.url | relative_url }}">
+      {% if img %}<img src="{{ img }}?w=600" alt="" loading="lazy">{% endif %}
+      <span class="card-body"><strong>{{ post.title }}</strong><span>{{ post.content | strip_html | normalize_whitespace | truncatewords: 22 }}</span><span class="more">Read</span></span>
+    </a>
+    {% endif %}{% endfor %}
+  </div>
+  <p class="more-link"><a href="{{ '/sliding-thought/' | relative_url }}">All 68 archive posts</a></p>
 </section>

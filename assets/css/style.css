@@ -66,3 +66,22 @@ h2 { font-size: 1.35rem; margin: 2.2rem 0 .6rem; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .6rem; margin: 1.5rem 0; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Home page: one band per topic, each with a short piece and a link into the section */
+.hero { padding: .5rem 0 1rem; }
+.hero h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+.band { border-top: 1px solid var(--rule); padding: 1.6rem 0 1.2rem; }
+.band h2 { margin-top: 0; }
+.feature-img img { width: 100%; max-height: 22rem; object-fit: cover; display: block; border-radius: 4px; background: var(--accent-soft); }
+.feature h2 { margin-top: 1rem; }
+.more-link { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; }
+.more-link a::after { content: " \2192"; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; }
+.card:hover { border-color: var(--accent); }
+.card img, .card-blank { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--accent-soft); }
+.card-body { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .9rem 1rem; font-size: .95rem; line-height: 1.45; }
+.card-body strong { font-size: 1.05rem; }
+.card .more { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; color: var(--accent); font-size: .9rem; }
+.card .more::after { content: " \2192"; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 2rem; }

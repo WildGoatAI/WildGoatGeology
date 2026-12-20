@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign t = site.data.topics | where: "slug", page.topic | first %}
+<article class="page">
+  <p class="kicker"><a href="{{ '/topics/' | relative_url }}">Learn about landslides</a></p>
+  <h1>{{ t.title }}</h1>
+  <p class="lede">{{ t.blurb }}</p>
+  <p class="placeholder">This topic page is a draft. Write-ups, trainings and data for this topic will go here.</p>
+  {% if t.posts.size > 0 %}
+  <h2>From the {{ site.legacy_title }} archive</h2>
+  <ul class="archive">
+    {% for slug in t.posts %}{% assign post = site.posts | where_exp: "p", "p.path contains slug" | first %}{% if post %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
+    {% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+</article>

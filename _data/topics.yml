@@ -1,0 +1,82 @@
+# Draft topic hubs for the home page and /topics/. Names are placeholders for Isabelle to rename, merge or add to.
+# posts: file names (without .html) of Sliding Thought archive posts that belong in the hub.
+- slug: landslide-types
+  title: Landslide types
+  blurb: Deep-seated slides, debris flows, rockfalls and debris avalanches, told through Washington landslides one at a time.
+  image: https://slidingthought.wordpress.com/wp-content/uploads/2009/10/sandford-pasture-landslide-2.jpg
+  image_alt: Map of the Sanford Pasture landslide
+  posts:
+    - 2009-10-14-sanford-pasture-landslide-nile-landslide
+    - 2009-05-13-activedeepseatedlandslidemap
+    - 2009-05-14-snoqualmie-pass-rockfall
+    - 2009-04-27-landslideoftheweekalderwoodlandslide
+    - 2009-05-05-landslideoftheweekstemiltlandslide
+    - 2009-05-12-landslideoftheweekgreiderlake
+    - 2009-05-18-landslideoftheweekmtsthelensdebrisavalanche
+    - 2009-05-26-landslideoftheweek_hornbylandslides
+    - 2009-06-01-landslideoftheweek_piperroad
+    - 2009-06-08-landslideoftheweek_sultanriverdebrisavalanche
+    - 2009-06-15-hazellandslide
+    - 2009-06-23-racehorsecreeklandslide
+    - 2009-07-06-landslideoftheweek_peelllandslide
+    - 2009-07-13-koontzville-landslide
+    - 2009-07-20-landslide-of-the-week-ribbon-cliff-landslide
+    - 2009-07-29-landslide-of-the-week-aldercrest-banyon-landslide
+    - 2009-08-17-landslide-of-the-week
+    - 2009-11-10-landslide-of-the-week-sanford-pasture-landslide
+- slug: roads-and-harvest
+  title: Roads and harvest
+  blurb: How forest roads and timber harvest can set up slope failures, and what the forest practice rules ask for.
+  image: https://slidingthought.wordpress.com/wp-content/uploads/2009/05/pierce-county-landslides.jpg
+  image_alt: Landslides in a harvested area of Pierce County
+  posts:
+    - 2009-05-04-just-another-clearcut-landslide
+    - 2009-04-28-forestpracticerules
+    - 2009-05-20-sultan-basin-road-snohomish-county
+    - 2009-06-15-landslide-on-stemilt-creek-road
+    - 2019-01-06-eastern-washington-landslide-event-spring-2017-part-2
+- slug: fire-and-debris-flows
+  title: Fire and debris flows
+  blurb: What happens to slopes after wildfire, and how debris flows start and travel.
+  image: https://slidingthought.wordpress.com/wp-content/uploads/2019/01/carpenter-road-fire-landslides.jpg
+  image_alt: Map of landslides in the Carpenter Road Fire area
+  posts:
+    - 2019-01-06-eastern-washington-landslide-event-spring-2017-part-2
+    - 2009-05-22-how-shallow
+    - 2009-07-30-north-cascades-debris-flow
+    - 2009-05-01-whidbeyislanddamburstmudflow
+- slug: storms-and-triggers
+  title: Storms and triggers
+  blurb: Rain, snowmelt and storm events, and the thresholds where slopes start to fail.
+  image: https://slidingthought.wordpress.com/wp-content/uploads/2009/11/nov162009storm2.jpg
+  image_alt: Precipitation map of the November 16 to 17, 2009 storm with reported landslides
+  posts:
+    - 2018-12-22-eastern-washington-landslide-event-spring-2017-part-1
+    - 2018-12-22-eastern-washington-landslides
+    - 2009-12-02-landslide-wrap-up-for-november-threshold-modelling
+    - 2009-11-20-november-20-storm-landslides-on-the-olympic-peninsula
+    - 2009-11-19-more-storms-and-a-potential-for-landslides
+    - 2009-11-17-november-16-17-2009-storm
+    - 2009-11-17-landslides-from-the-november-16th-storm
+    - 2009-10-28-precipitation-of-the-nile-landslide
+- slug: lidar-and-mapping
+  title: Lidar and mapping
+  blurb: Finding and mapping landslides with lidar, air photos and field work.
+  image: https://slidingthought.wordpress.com/wp-content/uploads/2009/04/whatcom_ls.jpg
+  image_alt: Lidar image of landslides in Whatcom County
+  posts:
+    - 2009-04-29-lidar
+    - 2009-05-07-fallscreeklandslidewhatcomcounty
+    - 2009-12-10-nile-landslide-lidar
+    - 2009-11-09-orthophoto-and-fissures
+    - 2009-10-14-nile-landslide-map
+    - 2009-10-14-features-of-the-nile-landslide
+    - 2009-10-22-527
+- slug: channel-migration
+  title: Channel migration
+  blurb: How rivers move across their valleys, and mapping channel migration zones.
+  posts: []
+- slug: wetlands-and-water-typing
+  title: Wetlands and water typing
+  blurb: Wetlands and stream typing in the forest environment.
+  posts: []
