@@ -64,7 +64,7 @@ def shortcodes(body, attach):
 
 def internal_links(body):
     return re.sub(r'https?://slidingthought\.wordpress\.com/(\d{4}/\d{2}/\d{2}/[^/"\s]+/?)(?=")',
-                  lambda m: '/notes/' + m.group(1).rstrip('/') + '/', body)
+                  lambda m: '/sliding-thought/' + m.group(1).rstrip('/') + '/', body)
 
 def convert(body, attach):
     body = re.sub(r'\[caption([^\]]*)\](.*?)\[/caption\]', caption, body, flags=re.S)

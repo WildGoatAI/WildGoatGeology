@@ -1,0 +1,31 @@
+---
+layout: default
+title: Sliding Thought Blog
+description: The Sliding Thought Blog archive, Washington's Landslide Blog, 2009 to 2019.
+---
+<h1>{{ site.legacy_title }}</h1>
+<p class="lede">Washington's Landslide Blog, 2009 to 2019. This is the archive of every post from the original blog, kept as it was written. New posts are in <a href="{{ '/notes/' | relative_url }}">{{ site.blog_title }}</a>.</p>
+{% assign legacy = site.posts | where: "blog", "sliding-thought" %}
+<p class="filters">
+  {% assign cats = legacy | map: "categories" | uniq %}{% for c in cats %}{% assign n = legacy | where_exp: "p", "p.categories contains c" %}<a href="#{{ c | slugify }}">{{ c }} ({{ n.size }})</a>{% endfor %}
+</p>
+
+{% assign years = legacy | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2 id="y{{ year.name }}">{{ year.name }}</h2>
+<ul class="archive">
+  {% for post in year.items %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="cat">{{ post.categories | join: ' · ' }}</span></span></li>
+  {% endfor %}
+</ul>
+{% endfor %}
+
+{% for c in cats %}
+<h2 id="{{ c | slugify }}">{{ c }}</h2>
+<ul class="archive">
+  {% assign inCat = legacy | where_exp: "p", "p.categories contains c" %}
+  {% for post in inCat %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></span></li>
+  {% endfor %}
+</ul>
+{% endfor %}

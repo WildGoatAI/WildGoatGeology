@@ -8,6 +8,13 @@ business_name: Wild Goat Forestry
 business_url: https://www.wildgoatforestry.com/
 copyright_start: 2009
 permalink: /notes/:year/:month/:day/:title/
+legacy_title: Sliding Thought Blog
+defaults:
+  - scope:
+      path: "_posts/sliding-thought"
+    values:
+      blog: sliding-thought
+      permalink: /sliding-thought/:year/:month/:day/:title/
 timezone: America/Los_Angeles
 markdown: kramdown
 exclude:
