@@ -40,6 +40,45 @@ def caption(m):
     cls = ' class="%s"' % align.group(1) if align else ''
     return '<figure%s>%s<figcaption>%s</figcaption></figure>' % (cls, media.strip(), cap) if cap else '<figure%s>%s</figure>' % (cls, media.strip())
 
+def shortcodes(body, attach):
+    def yt(m):
+        url = html.unescape(m.group(1))
+        vid = re.search(r'[?&]v=([\w-]{6,})', url)
+        if not vid:
+            return '<p><a href="%s">Video</a></p>' % html.escape(url)
+        return ('<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="Video" '
+                'loading="lazy" allowfullscreen></iframe></div>' % vid.group(1))
+    body = re.sub(r'\[youtube=([^\]]+)\]', yt, body)
+    def gm(m):
+        url = html.unescape(m.group(1)).replace('http://', 'https://')
+        url = re.sub(r'&(w|h)=\d+', '', url).replace('&output=embed', '')
+        return '<p class="old-map"><a href="%s">Google map</a></p>' % html.escape(url)
+    body = re.sub(r'\[googlemaps ([^\]]+)\]', gm, body)
+    def gal(m):
+        ids = re.search(r'ids="([\d,\s]+)"', m.group(1))
+        imgs = [attach.get(i.strip()) for i in (ids.group(1).split(',') if ids else [])]
+        figs = ''.join('<a href="%s"><img src="%s" alt="" loading="lazy"></a>' % (u, u) for u in imgs if u)
+        return '<div class="gallery">%s</div>' % figs
+    body = re.sub(r'\[gallery([^\]]*)\]', gal, body)
+    return body
+
+def internal_links(body):
+    return re.sub(r'https?://slidingthought\.wordpress\.com/(\d{4}/\d{2}/\d{2}/[^/"\s]+/?)(?=")',
+                  lambda m: '/notes/' + m.group(1).rstrip('/') + '/', body)
+
+def convert(body, attach):
+    body = re.sub(r'\[caption([^\]]*)\](.*?)\[/caption\]', caption, body, flags=re.S)
+    body = shortcodes(body, attach)
+    body = internal_links(body)
+    return autop(body)
+
+def la_date(d):
+    # keep the blog's shown wall-clock date and time, labelled with the site's zone
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    dt = datetime.strptime(d, '%Y-%m-%d %H:%M:%S').replace(tzinfo=ZoneInfo('America/Los_Angeles'))
+    return dt.strftime('%Y-%m-%d %H:%M:%S %z')
+
 def main():
     src, repo = sys.argv[1], sys.argv[2]
     media = sys.argv[3] if len(sys.argv) > 3 else None
@@ -47,6 +86,8 @@ def main():
     root = ET.parse(src).getroot()
     wp = '{%s}' % NS['wp']
     posts_dir = os.path.join(repo, '_posts'); os.makedirs(posts_dir, exist_ok=True)
+    attach = {it.findtext(wp + 'post_id'): it.findtext(wp + 'attachment_url')
+              for it in root.iter('item') if it.findtext(wp + 'post_type') == 'attachment'}
     report = {'posts': 0, 'skipped': [], 'images': [], 'missing_images': [], 'shortcodes_left': []}
     for item in root.iter('item'):
         if item.findtext(wp + 'post_type') != 'post':
@@ -61,8 +102,7 @@ def main():
         cats = [c.text for c in item.findall('category') if c.get('domain') == 'category' and c.text]
         tags = [c.text for c in item.findall('category') if c.get('domain') == 'post_tag' and c.text]
         body = item.findtext('{%s}encoded' % NS['content']) or ''
-        body = re.sub(r'\[caption([^\]]*)\](.*?)\[/caption\]', caption, body, flags=re.S)
-        body = autop(body)
+        body = convert(body, attach)
         def fix_url(mu):
             url = mu.group(0)
             clean = url.split('?')[0]
@@ -84,7 +124,7 @@ def main():
         left = [s for s in left if re.match(r'\[/?(youtube|gallery|embed|audio|video|googlemaps|vimeo|caption|slideshow)', s)]
         if left: report['shortcodes_left'].append((title, left[:5]))
         fm = ['---', 'layout: post', 'title: %s' % json.dumps(html.unescape(title)),
-              'date: %s +0000' % (item.findtext(wp + 'post_date_gmt') or date), 'categories: %s' % json.dumps(cats),
+              'date: %s' % la_date(date), 'categories: %s' % json.dumps(cats),
               'original_url: %s' % json.dumps(link)]
         if tags: fm.append('tags: %s' % json.dumps(tags))
         fm.append('---')
@@ -95,4 +135,5 @@ def main():
     report['images'] = len(set(report['images']))
     print(json.dumps(report, indent=1))
 
-main()
+if __name__ == '__main__':
+    main()
