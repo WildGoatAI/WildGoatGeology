@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="note">
   <header class="note-head">
-    <p class="kicker">{{ page.categories | join: ' · ' }}</p>
+    <p class="kicker"><a href="{{ '/notes/' | relative_url }}">{{ site.blog_title }}</a> · {{ page.categories | join: ' · ' }}</p>
     <h1>{{ page.title }}</h1>
     <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>{% if page.original_url %} · First published on Sliding Thought Blog{% endif %}</p>
   </header>

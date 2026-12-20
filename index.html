@@ -4,9 +4,9 @@ layout: default
 <section class="home">
   <h1>Landslide research and field notes</h1>
   <p class="lede">Notes, maps and findings on landslides in Washington State, especially the northeast corner, by {{ site.author }}, licensed geologist.</p>
-  <p>This site carries on the <em>Sliding Thought Blog</em>, which ran from 2009 to 2019. Every post from that blog is here under <a href="{{ '/notes/' | relative_url }}">Notes</a>, along with new work as it comes.</p>
+  <p>This site carries on the <em>Sliding Thought Blog</em>, which ran from 2009 to 2019. Every post from that blog is here in <a href="{{ '/notes/' | relative_url }}">{{ site.blog_title }}</a>, along with new work as it comes.</p>
 
-  <h2>Latest notes</h2>
+  <h2>Latest from {{ site.blog_title }}</h2>
   <ul class="archive">
     {% for post in site.posts limit: 6 %}
     <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time><span><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="cat">{{ post.categories | join: ' · ' }}</span></span></li>
