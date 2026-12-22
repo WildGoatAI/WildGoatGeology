@@ -1,4 +1,4 @@
 <a class="card" href="{{ '/topics/' | append: include.t.slug | append: '/' | relative_url }}">
-  {% if include.t.image %}<img src="{{ include.t.image }}?w=600" alt="{{ include.t.image_alt }}" loading="lazy">{% else %}<span class="card-blank" aria-hidden="true"></span>{% endif %}
+  {% if include.t.image %}<img src="{{ include.t.image | relative_url }}" alt="{{ include.t.image_alt }}" loading="lazy">{% else %}<span class="card-blank" aria-hidden="true"></span>{% endif %}
   <span class="card-body"><strong>{{ include.t.title }}</strong><span>{{ include.t.blurb }}</span><span class="more">More</span></span>
 </a>

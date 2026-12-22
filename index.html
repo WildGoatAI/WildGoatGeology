@@ -9,7 +9,7 @@ description: A home for landslide knowledge in Washington State, centered on for
 
 <section class="band feature">
   <p class="kicker">Featured</p>
-  <a class="feature-img" href="{{ '/sliding-thought/2018/12/22/eastern-washington-landslide-event-spring-2017-part-1/' | relative_url }}"><img src="https://slidingthought.wordpress.com/wp-content/uploads/2018/12/Slide1.jpg?w=900" alt="Title slide of the spring 2017 eastern Washington landslide presentation"></a>
+  <a class="feature-img" href="{{ '/sliding-thought/2018/12/22/eastern-washington-landslide-event-spring-2017-part-1/' | relative_url }}"><img src="/assets/notes/2018/12/Slide1.jpg" alt="Title slide of the spring 2017 eastern Washington landslide presentation"></a>
   <h2>The spring 2017 landslides in eastern Washington</h2>
   <p>Higher than average snow, followed by prolonged rain, set off landslides across northeast Washington, especially in recently burned areas and along forest roads.</p>
   <p class="more-link"><a href="{{ '/sliding-thought/2018/12/22/eastern-washington-landslide-event-spring-2017-part-1/' | relative_url }}">Read the story</a></p>
@@ -60,7 +60,7 @@ description: A home for landslide knowledge in Washington State, centered on for
     {% for slug in picks %}{% assign post = site.posts | where_exp: "p", "p.path contains slug" | first %}{% if post %}
     {% assign img = post.content | split: 'src="' | slice: 1 | first | split: '"' | first %}
     <a class="card" href="{{ post.url | relative_url }}">
-      {% if img %}<img src="{{ img }}?w=600" alt="" loading="lazy">{% endif %}
+      {% if img %}<img src="{{ img }}" alt="" loading="lazy">{% endif %}
       <span class="card-body"><strong>{{ post.title }}</strong><span>{{ post.content | strip_html | normalize_whitespace | truncatewords: 22 }}</span><span class="more">Read</span></span>
     </a>
     {% endif %}{% endfor %}
